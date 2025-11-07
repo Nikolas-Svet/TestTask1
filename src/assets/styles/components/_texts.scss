@@ -1,0 +1,77 @@
+@use '@/assets/styles/components/_variables.scss' as *;
+
+.text {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #{$color-text};
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+.text--font-mont {
+  font-family:
+    'Montserrat',
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+.text--font-opensans {
+  font-family:
+    'OpenSans',
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+}
+
+$text-weights: (
+  400: 400,
+  500: 500,
+  600: 600,
+  700: 700,
+);
+
+@each $k, $v in $text-weights {
+  .text--#{$k} {
+    font-weight: #{$v};
+  }
+}
+
+$text-sizes: (
+  xs: 12px,
+  s: 14px,
+  m: 15px,
+  base: 16px,
+  md: 20px,
+  lg: 28px,
+  xl: 58px,
+);
+@each $k, $v in $text-sizes {
+  .text--#{$k} {
+    font-size: #{$v};
+  }
+}
+
+@media (width < 1024px) {
+  .text--xl {
+    font-size: 38px;
+  }
+}
+
+@media (width < 768px) {
+  .text--xl {
+    font-size: 28px;
+  }
+}

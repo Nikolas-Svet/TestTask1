@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+main {
+  width: 100dvw;
+  min-height: 100dvh;
+  font-family: sans-serif;
+}
+
+.container {
+  &-main {
+    max-width: 1086px;
+    width: 100%;
+    padding: 0 20px;
+    margin: 0 auto;
+  }
+}
+
+#app {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (width < 768px) {
+  .container {
+    &-main {
+      padding: 0 10px;
+    }
+  }
+}

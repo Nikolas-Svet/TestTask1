@@ -23,6 +23,7 @@ coverage
 *.njsproj
 *.sln
 *.sw?
+.vscode
 node_modules
 .vscode
 package-lock.json

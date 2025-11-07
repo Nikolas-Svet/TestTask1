@@ -1,9 +1,9 @@
-<script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+<script lang="ts" setup>
+import MainHome from '@/components/parts/HomeView/MainHome.vue'
+import ServicesList from '@/components/parts/HomeView/ServicesList.vue'
 </script>
 
 <template>
-  <main>
-    <TheWelcome />
-  </main>
+  <MainHome />
+  <ServicesList />
 </template>

@@ -1,23 +1,36 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import HomeView from '@/views/HomeView.vue'
+import ContactView from '@/views/ContactView.vue'
+import ProfileView from '@/views/ProfileView.vue'
+import { ROUTES } from '@/utils/consts.routes.ts'
+import { LS_KEY } from '@/stores/auth.ts'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(),
   routes: [
     {
-      path: '/',
+      path: ROUTES.HOME,
       name: 'home',
       component: HomeView,
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: ROUTES.CONTACT,
+      name: 'contact',
+      component: ContactView,
+    },
+    {
+      path: ROUTES.PROFILE,
+      name: 'profile',
+      component: ProfileView,
     },
   ],
+})
+
+router.beforeEach(async (to, from, next) => {
+  if (to.path.startsWith(ROUTES.PROFILE) && !localStorage.getItem(LS_KEY)) {
+    next(ROUTES.HOME)
+  }
+  next()
 })
 
 export default router

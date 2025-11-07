@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "login": "nikita",
+      "password": "qwertyui",
+      "name": "Никита",
+      "email": "nikita@example.com",
+      "role": "user"
+    },
+    {
+      "id": 2,
+      "login": "admin",
+      "password": "admin1234",
+      "name": "Админ",
+      "email": "admin@example.com",
+      "role": "admin"
+    }
+  ]
+}
